@@ -1,0 +1,1393 @@
+-- FruxWare V1 (Buyers Build)
+-- Aimlock + Camlock sourced from Nebula.wtf
+
+-- ═════════════════════════════════════════
+--            LOADING SCREEN + AUDIO
+-- ═════════════════════════════════════════
+local _Players = game:GetService('Players')
+local _TweenService = game:GetService('TweenService')
+local u3 = {
+    guiDuration = 3,
+    mainText = '🤑 Frux Is A Good Coder 🤑',
+    loadingText = 'Not Loaded |FruxWare| ❌',
+    loadedText = 'Loaded |FruxWare| ✅',
+    creditsText = 'Thanks For Using This Script (Credits to frux for creating).',
+    countdownTextEnabled = true,
+    countdownTextDuration = 3,
+    mainTextDuration = 1,
+    loadingTextDuration = 1,
+    loadedTextDuration = 1,
+    creditsTextDuration = 1,
+    font = Enum.Font.Arcade,
+}
+local _PlayerGui = _Players.LocalPlayer:WaitForChild('PlayerGui')
+local _ScreenGui = Instance.new('ScreenGui', _PlayerGui)
+_ScreenGui.Name = 'BlurGui'
+
+local _BlurEffect = Instance.new('BlurEffect', game:GetService('Lighting'))
+_BlurEffect.Name = 'BlurEffect'
+_BlurEffect.Size = 0
+
+local _Sound = Instance.new('Sound')
+_Sound.SoundId = 'rbxassetid://119592479688994'
+_Sound.Volume = 1
+_Sound.Parent = game:GetService('SoundService')
+_Sound:Play()
+
+local function v14(p7, p8, p9, p10, p11, p12)
+    local _TextLabel = Instance.new('TextLabel', _ScreenGui)
+    _TextLabel.Name = p7
+    _TextLabel.BackgroundTransparency = 1
+    _TextLabel.Position = p9
+    _TextLabel.Size = p10
+    _TextLabel.Font = u3.font
+    _TextLabel.Text = p8
+    _TextLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    _TextLabel.TextScaled = true
+    _TextLabel.TextStrokeTransparency = 0.8
+    _TextLabel.TextSize = p11
+    _TextLabel.Visible = p12
+    return _TextLabel
+end
+
+local _TextLabel2     = v14('TextLabel',     u3.mainText,    UDim2.new(0.5, -200, 0.5, -50),  UDim2.new(0, 400, 0, 100), 40, true)
+local _CreditsLabel   = v14('CreditsLabel',  u3.creditsText, UDim2.new(0.5, -200, 0.5, 60),   UDim2.new(0, 400, 0, 50),  8,  true)
+local _CountdownLabel = v14('CountdownLabel','',             UDim2.new(0.5, -200, 0.5, -100), UDim2.new(0, 400, 0, 50),  20, false)
+
+local function v22(p18, p19, p20)
+    local _ImageLabel = Instance.new('ImageLabel', _ScreenGui)
+    _ImageLabel.Name = p18
+    _ImageLabel.BackgroundTransparency = 1
+    _ImageLabel.Position = p20
+    _ImageLabel.Size = UDim2.new(0, 200, 0, 200)
+    _ImageLabel.Image = 'rbxassetid://' .. p19
+    _ImageLabel.ScaleType = Enum.ScaleType.Fit
+    _ImageLabel.Visible = true
+    Instance.new('UICorner', _ImageLabel).CornerRadius = UDim.new(0.1, 0)
+    return _ImageLabel
+end
+
+v22('LeftImage',  'yourassetid', UDim2.new(0.05, 0,    0.5, -100))
+v22('RightImage', 'yourassetid', UDim2.new(0.95, -200, 0.5, -100))
+
+local function v27(p23)
+    local _UIStroke = Instance.new('UIStroke', p23)
+    _UIStroke.Thickness = 2
+    _UIStroke.Transparency = 0.5
+    spawn(function()
+        local v25 = 0
+        while p23 and p23.Parent do
+            v25 = (v25 + 1) % 360
+            local v26 = Color3.fromHSV(v25 / 360, 1, 1)
+            _UIStroke.Color = v26
+            p23.TextColor3 = v26
+            wait(0.01)
+        end
+    end)
+end
+
+v27(_TextLabel2)
+v27(_CreditsLabel)
+v27(_CountdownLabel)
+
+_TweenService:Create(_BlurEffect, TweenInfo.new(1, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut), {Size = 20}):Play()
+
+local function v29()
+    if u3.countdownTextEnabled then
+        _CountdownLabel.Visible = true
+        for v28 = u3.countdownTextDuration, 0, -1 do
+            _CountdownLabel.Text = 'Please wait ' .. v28 .. ' seconds'
+            wait(1)
+        end
+        _CountdownLabel.Text = 'Please wait 0 seconds'
+        wait(1)
+        _CountdownLabel.Visible = false
+    end
+end
+
+local function v33(p30, p31, p32)
+    p30.Text = p31
+    wait(p32)
+end
+
+v33(_TextLabel2, u3.mainText,    u3.mainTextDuration)
+v33(_TextLabel2, u3.loadingText, u3.loadingTextDuration)
+v29()
+v33(_TextLabel2, u3.loadedText,  u3.loadedTextDuration)
+wait(u3.creditsTextDuration)
+_ScreenGui:Destroy()
+_BlurEffect:Destroy()
+
+-- ═════════════════════════════════════════
+--            MAIN SCRIPT STARTS HERE
+-- ═════════════════════════════════════════
+
+loadstring(game:HttpGet("https://raw.githubusercontent.com/fruxily/fun/refs/heads/main/ac/nothing"))()
+
+-- ─────────────────────────────────────────
+--           SERVICES
+-- ─────────────────────────────────────────
+local Players          = game:GetService("Players")
+local RunService       = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local Stats            = game:GetService("Stats")
+local TweenService     = game:GetService("TweenService")
+local SoundService     = game:GetService("SoundService")
+local Lighting         = game:GetService("Lighting")
+local CoreGui          = game:GetService("CoreGui")
+local LocalPlayer      = Players.LocalPlayer
+local Camera           = workspace.CurrentCamera
+local Mouse            = LocalPlayer:GetMouse()
+
+-- ─────────────────────────────────────────
+--   NOTIFICATION LIB (HIT LOGS)
+-- ─────────────────────────────────────────
+local notificationLibrary = loadstring(game:HttpGet("https://raw.githubusercontent.com/laagginq/ui-libraries/main/xaxas-notification/src.lua"))()
+local notifications = notificationLibrary.new({
+    NotificationLifetime = 3,
+    NotificationPosition = "Middle",
+    TextFont = Enum.Font.Code,
+    TextColor = Color3.fromRGB(255, 255, 255),
+    TextSize = 15,
+    TextStrokeTransparency = 0,
+    TextStrokeColor = Color3.fromRGB(0, 0, 0)
+})
+notifications:BuildNotificationUI()
+
+-- ═════════════════════════════════════════
+--         AIMLOCK STATE (NEBULA)
+-- ═════════════════════════════════════════
+local aimlockEnabled      = false
+local accomidationfactor  = 0.06
+local Plr                 = nil
+
+local showTracer      = true
+local showFOV         = true
+local showWatermark   = true
+local showTargetStats = true
+local fovFollowTarget = true
+local fovRadius       = 60
+local tracerToMouse   = true
+
+local hitSoundEnabled    = true
+local selectedHitSound   = "Skeet"
+local hitSoundVolume     = 0.5
+local hitEffectEnabled   = true
+local selectedHitEffect  = "Confetti"
+local HitLogsEnabled     = true
+
+-- ═════════════════════════════════════════
+--         TRIGGERBOT STATE
+-- ═════════════════════════════════════════
+getgenv().TB_Settings = {
+    TriggerEnabled   = false,
+    TriggerDelay     = 0.05,
+    TriggerFOV       = 120,
+    KnifeCheck       = true,
+    ForceFieldCheck  = true,
+    KnockedCheck     = true,
+    AmmoCheck        = true
+}
+local lastFire = 0
+
+local function isMelee(tool)
+    if not tool then return false end
+    local n = tool.Name:lower()
+    return n:find("knife") or n:find("sword") or n:find("melee") or
+           n:find("bat") or n:find("shovel") or n:find("katana") or
+           n:find("stop sign") or n:find("machete")
+end
+
+local function FireTool()
+    local char = LocalPlayer.Character
+    if not char then return end
+    local tool = char:FindFirstChildOfClass("Tool")
+    if not tool then return end
+    if getgenv().TB_Settings.KnifeCheck and isMelee(tool) then return end
+    if getgenv().TB_Settings.AmmoCheck then
+        local ammo = tool:FindFirstChild("Ammo")
+        if not ammo or ammo.Value <= 0 then return end
+    end
+    pcall(function() tool:Activate() end)
+    task.wait(0.02)
+    pcall(function() tool:Deactivate() end)
+end
+
+RunService.RenderStepped:Connect(function()
+    if not getgenv().TB_Settings.TriggerEnabled then return end
+    local cx, cy = Camera.ViewportSize.X / 2, Camera.ViewportSize.Y / 2
+    local ray = Camera:ViewportPointToRay(cx, cy)
+    local params = RaycastParams.new()
+    params.FilterDescendantsInstances = {LocalPlayer.Character or {}}
+    params.FilterType = Enum.RaycastFilterType.Blacklist
+    local result = workspace:Raycast(ray.Origin, ray.Direction * 5000, params)
+    if result and result.Instance then
+        local targetChar = result.Instance:FindFirstAncestorOfClass("Model")
+        if targetChar and targetChar:FindFirstChildOfClass("Humanoid") and targetChar ~= LocalPlayer.Character then
+            local humanoid = targetChar:FindFirstChildOfClass("Humanoid")
+            local root = targetChar:FindFirstChild("HumanoidRootPart")
+            if humanoid and root and humanoid.Health > 0 then
+                if getgenv().TB_Settings.ForceFieldCheck and targetChar:FindFirstChildOfClass("ForceField") then return end
+                if getgenv().TB_Settings.KnockedCheck then
+                    local be = targetChar:FindFirstChild("BodyEffects")
+                    if be and be:FindFirstChild("K.O") and be["K.O"].Value then return end
+                end
+                local sp = Camera:WorldToViewportPoint(root.Position)
+                local dist = (Vector2.new(sp.X, sp.Y) - Vector2.new(cx, cy)).Magnitude
+                if dist <= getgenv().TB_Settings.TriggerFOV and (tick() - lastFire) >= getgenv().TB_Settings.TriggerDelay then
+                    lastFire = tick()
+                    FireTool()
+                end
+            end
+        end
+    end
+end)
+
+-- ═════════════════════════════════════════
+--         HITSOUNDS
+-- ═════════════════════════════════════════
+local HitSounds = {
+    Bameware="rbxassetid://3124331820", Bell="rbxassetid://6534947240",
+    Bubble="rbxassetid://6534947588",   Pick="rbxassetid://1347140027",
+    Pop="rbxassetid://198598793",       Rust="rbxassetid://1255040462",
+    Sans="rbxassetid://3188795283",     Fart="rbxassetid://130833677",
+    Big="rbxassetid://5332005053",      Vine="rbxassetid://5332680810",
+    Bruh="rbxassetid://4578740568",     Skeet="rbxassetid://5633695679",
+    Neverlose="rbxassetid://6534948092",Fatality="rbxassetid://6534947869",
+    Bonk="rbxassetid://5766898159",     Minecraft="rbxassetid://4018616850",
+    Osu="rbxassetid://7147454322",      VineBoom="rbxassetid://6308606116",
+    MetalPipe="rbxassetid://643396121",
+}
+
+-- ═════════════════════════════════════════
+--         HIT EFFECTS
+-- ═════════════════════════════════════════
+local hit_effects = {}
+
+hit_effects.Confetti = function(position)
+    local part = Instance.new("Part")
+    part.Position = position; part.Anchored = true
+    part.Transparency = 1; part.CanCollide = false; part.Parent = workspace
+    local colors = {Color3.fromRGB(0,255,226),Color3.fromRGB(0,25,255),Color3.fromRGB(230,255,0),Color3.fromRGB(46,255,0),Color3.fromRGB(255,0,0)}
+    for i = 1, 5 do
+        local e = Instance.new("ParticleEmitter"); e.Parent = part
+        e.Acceleration = Vector3.new(0,-10,0); e.Color = ColorSequence.new(colors[i])
+        e.Lifetime = NumberRange.new(1,2); e.Rate = 0; e.RotSpeed = NumberRange.new(260,260)
+        e.Size = NumberSequence.new({NumberSequenceKeypoint.new(0,0.1),NumberSequenceKeypoint.new(1,0.1)})
+        e.Speed = NumberRange.new(15,15); e.SpreadAngle = Vector2.new(360,360)
+        e.Texture = "rbxassetid://241685484"; e:Emit(20)
+    end
+    task.delay(3, function() part:Destroy() end)
+end
+
+hit_effects.Bubble = function(position)
+    local part = Instance.new("Part")
+    part.Position = position; part.Anchored = true
+    part.Transparency = 1; part.CanCollide = false; part.Parent = workspace
+    local color = Color3.fromRGB(91,177,252)
+    local function makeEmitter(speed)
+        local e = Instance.new("ParticleEmitter"); e.Parent = part
+        e.Color = ColorSequence.new(color); e.Lifetime = NumberRange.new(0.5,0.5)
+        e.LightEmission = 1; e.LockedToPart = true; e.Rate = 0
+        e.Size = NumberSequence.new({NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(1,10)})
+        e.Speed = NumberRange.new(speed,speed); e.Texture = "rbxassetid://1084991215"
+        e.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(0.1,0),NumberSequenceKeypoint.new(0.6,0),NumberSequenceKeypoint.new(1,1)})
+        e.ZOffset = 1; e:Emit(1)
+    end
+    makeEmitter(1.5); makeEmitter(0)
+    task.delay(1, function() part:Destroy() end)
+end
+
+-- ═════════════════════════════════════════
+--         DRAWING VISUALS
+-- ═════════════════════════════════════════
+local tracer = Drawing.new('Line')
+tracer.Visible = false; tracer.Color = Color3.fromRGB(255,255,255); tracer.Thickness = 2
+
+local fovCircle = Drawing.new('Circle')
+fovCircle.Visible = false; fovCircle.Color = Color3.fromRGB(255,255,255)
+fovCircle.Thickness = 2; fovCircle.NumSides = 100; fovCircle.Radius = fovRadius; fovCircle.Filled = false
+
+local watermark = Drawing.new('Text')
+watermark.Visible = false; watermark.Color = Color3.fromRGB(255,255,255)
+watermark.Size = 13; watermark.Center = true; watermark.Outline = true
+watermark.Font = 2; watermark.Text = "FruxWare"
+
+local placemarker = Instance.new('Part')
+placemarker.Anchored = true; placemarker.CanCollide = false
+placemarker.Size = Vector3.new(7,7,7); placemarker.Transparency = 1
+placemarker.Material = Enum.Material.ForceField; placemarker.Parent = workspace
+
+-- ═════════════════════════════════════════
+--         AIMLOCK HELPERS
+-- ═════════════════════════════════════════
+local function getClosest()
+    local closest, shortest = nil, math.huge
+    local center = Camera.ViewportSize / 2
+    for _, p in ipairs(Players:GetPlayers()) do
+        if p ~= LocalPlayer and p.Character and p.Character:FindFirstChild("HumanoidRootPart") and p.Character.Humanoid.Health > 0 then
+            local root = p.Character.HumanoidRootPart
+            local sp, onScreen = Camera:WorldToViewportPoint(root.Position)
+            if onScreen then
+                local mag = (Vector2.new(sp.X, sp.Y) - center).Magnitude
+                if mag < shortest then shortest = mag; closest = p end
+            end
+        end
+    end
+    return closest
+end
+
+-- ═════════════════════════════════════════
+--         INDICATOR GUI (NEBULA)
+-- ═════════════════════════════════════════
+local IndicatorUI = Instance.new("ScreenGui")
+IndicatorUI.Name = "FruxIndicator"; IndicatorUI.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+IndicatorUI.Parent = CoreGui; IndicatorUI.Enabled = false
+
+local MainFrame = Instance.new("Frame")
+MainFrame.AnchorPoint = Vector2.new(0.5,0); MainFrame.BackgroundColor3 = Color3.fromRGB(10,10,10)
+MainFrame.BorderSizePixel = 0; MainFrame.Position = UDim2.new(0.5,0,1,-250)
+MainFrame.Size = UDim2.new(0,322,0,147); MainFrame.Parent = IndicatorUI
+
+local OuterBorder = Instance.new("Frame")
+OuterBorder.BackgroundColor3 = Color3.fromRGB(96,120,190); OuterBorder.BorderSizePixel = 0
+OuterBorder.Position = UDim2.new(0,1,0,1); OuterBorder.Size = UDim2.new(1,-2,1,-2); OuterBorder.Parent = MainFrame
+
+local InnerBorder = Instance.new("Frame")
+InnerBorder.BackgroundColor3 = Color3.fromRGB(30,30,30); InnerBorder.BorderSizePixel = 0
+InnerBorder.Position = UDim2.new(0,1,0,1); InnerBorder.Size = UDim2.new(1,-2,1,-2); InnerBorder.Parent = OuterBorder
+
+local ContentFrame = Instance.new("Frame")
+ContentFrame.BackgroundTransparency = 1; ContentFrame.BorderSizePixel = 0
+ContentFrame.Position = UDim2.new(0,1,0,2); ContentFrame.Size = UDim2.new(1,-2,1,-4); ContentFrame.Parent = InnerBorder
+Instance.new("UIPadding", ContentFrame).PaddingLeft = UDim.new(0,6)
+
+local Holder = Instance.new("Frame")
+Holder.BackgroundColor3 = Color3.fromRGB(45,45,45); Holder.BorderSizePixel = 0
+Holder.Position = UDim2.new(0,-3,0,16); Holder.Size = UDim2.new(1,0,1,-18); Holder.Parent = ContentFrame
+
+local HolderInner1 = Instance.new("Frame")
+HolderInner1.BackgroundColor3 = Color3.fromRGB(10,10,10); HolderInner1.BorderSizePixel = 0
+HolderInner1.Position = UDim2.new(0,1,0,1); HolderInner1.Size = UDim2.new(1,-2,1,-2); HolderInner1.Parent = Holder
+
+local HolderInner2 = Instance.new("Frame")
+HolderInner2.BackgroundColor3 = Color3.fromRGB(20,20,20); HolderInner2.BorderSizePixel = 0
+HolderInner2.Position = UDim2.new(0,1,0,1); HolderInner2.Size = UDim2.new(1,-2,1,-2); HolderInner2.Parent = HolderInner1
+
+local pad2 = Instance.new("UIPadding", HolderInner2)
+pad2.PaddingLeft = UDim.new(0,4); pad2.PaddingTop = UDim.new(0,4)
+
+local ContentArea = Instance.new("Frame")
+ContentArea.BackgroundColor3 = Color3.fromRGB(10,10,10); ContentArea.BorderSizePixel = 0
+ContentArea.Size = UDim2.new(1,-4,1,-4); ContentArea.Parent = HolderInner2
+
+local ContentArea2 = Instance.new("Frame")
+ContentArea2.BackgroundColor3 = Color3.fromRGB(45,45,45); ContentArea2.BorderSizePixel = 0
+ContentArea2.Position = UDim2.new(0,1,0,1); ContentArea2.Size = UDim2.new(1,-2,1,-2); ContentArea2.Parent = ContentArea
+
+local ContentArea3 = Instance.new("Frame")
+ContentArea3.BackgroundColor3 = Color3.fromRGB(255,255,255); ContentArea3.BorderSizePixel = 0
+ContentArea3.Position = UDim2.new(0,1,0,1); ContentArea3.Size = UDim2.new(1,-2,1,-2); ContentArea3.Parent = ContentArea2
+local g1 = Instance.new("UIGradient", ContentArea3)
+g1.Color = ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(30,30,30)),ColorSequenceKeypoint.new(1,Color3.fromRGB(20,20,20))}
+
+local pad3 = Instance.new("UIPadding", ContentArea3)
+pad3.PaddingBottom = UDim.new(0,3); pad3.PaddingLeft = UDim.new(0,4); pad3.PaddingRight = UDim.new(0,3); pad3.PaddingTop = UDim.new(0,4)
+
+local MainContent = Instance.new("Frame")
+MainContent.BackgroundTransparency = 1; MainContent.BorderSizePixel = 0
+MainContent.Size = UDim2.new(1,0,1,3); MainContent.Parent = ContentArea3
+
+local ll1 = Instance.new("UIListLayout", MainContent)
+ll1.Padding = UDim.new(0,4); ll1.SortOrder = Enum.SortOrder.LayoutOrder
+Instance.new("UIPadding", MainContent).PaddingBottom = UDim.new(0,4)
+
+local PlayerInfoContainer = Instance.new("Frame")
+PlayerInfoContainer.BackgroundColor3 = Color3.fromRGB(45,45,45); PlayerInfoContainer.BorderSizePixel = 0
+PlayerInfoContainer.Size = UDim2.new(1,-1,1,0); PlayerInfoContainer.Parent = MainContent
+
+local PII1 = Instance.new("Frame")
+PII1.BackgroundColor3 = Color3.fromRGB(10,10,10); PII1.BorderSizePixel = 0
+PII1.Position = UDim2.new(0,1,0,1); PII1.Size = UDim2.new(1,-2,1,-2); PII1.Parent = PlayerInfoContainer
+
+local PII2 = Instance.new("Frame")
+PII2.BackgroundColor3 = Color3.fromRGB(255,255,255); PII2.BorderSizePixel = 0
+PII2.Position = UDim2.new(0,1,0,1); PII2.Size = UDim2.new(1,-2,1,-2); PII2.Parent = PII1
+local g2 = Instance.new("UIGradient", PII2)
+g2.Color = ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(30,30,30)),ColorSequenceKeypoint.new(1,Color3.fromRGB(20,20,20))}
+
+local TopBar = Instance.new("Frame")
+TopBar.BackgroundColor3 = Color3.fromRGB(255,255,255); TopBar.BorderSizePixel = 0
+TopBar.Size = UDim2.new(1,0,0,2); TopBar.Parent = PII2
+local g3 = Instance.new("UIGradient", TopBar)
+g3.Color = ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(96,120,190)),ColorSequenceKeypoint.new(1,Color3.fromRGB(100,113,169))}
+
+local InfoHolder = Instance.new("Frame")
+InfoHolder.BackgroundTransparency = 1; InfoHolder.BorderSizePixel = 0
+InfoHolder.Position = UDim2.new(0,1,0,22); InfoHolder.Size = UDim2.new(1,-2,1,-24); InfoHolder.Parent = PII2
+local pad5 = Instance.new("UIPadding", InfoHolder)
+pad5.PaddingBottom = UDim.new(0,2); pad5.PaddingLeft = UDim.new(0,3); pad5.PaddingRight = UDim.new(0,3); pad5.PaddingTop = UDim.new(0,-1)
+
+local PlayerInfo = Instance.new("Frame")
+PlayerInfo.BackgroundTransparency = 1; PlayerInfo.BorderSizePixel = 0
+PlayerInfo.Size = UDim2.new(1,0,1,0); PlayerInfo.Parent = InfoHolder
+
+local IconFrame = Instance.new("Frame")
+IconFrame.BackgroundColor3 = Color3.fromRGB(10,10,10); IconFrame.BorderSizePixel = 0
+IconFrame.Size = UDim2.new(0,68,1,0); IconFrame.Parent = PlayerInfo
+
+local II1 = Instance.new("Frame")
+II1.BackgroundColor3 = Color3.fromRGB(45,45,45); II1.BorderSizePixel = 0
+II1.Position = UDim2.new(0,1,0,1); II1.Size = UDim2.new(1,-2,1,-2); II1.Parent = IconFrame
+
+local II2 = Instance.new("Frame")
+II2.BackgroundColor3 = Color3.fromRGB(255,255,255); II2.BorderSizePixel = 0
+II2.Position = UDim2.new(0,1,0,1); II2.Size = UDim2.new(1,-2,1,-2); II2.Parent = II1
+local g4 = Instance.new("UIGradient", II2)
+g4.Color = ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(30,30,30)),ColorSequenceKeypoint.new(1,Color3.fromRGB(20,20,20))}
+
+local PlayerIcon = Instance.new("ImageLabel")
+PlayerIcon.Image = "rbxthumb://type=AvatarHeadShot&id=1&w=420&h=420"
+PlayerIcon.BackgroundTransparency = 1; PlayerIcon.BorderSizePixel = 0
+PlayerIcon.Size = UDim2.new(1,0,1,0); PlayerIcon.Parent = II2
+
+local HealthFrame = Instance.new("Frame")
+HealthFrame.AnchorPoint = Vector2.new(0,1); HealthFrame.BackgroundColor3 = Color3.fromRGB(10,10,10)
+HealthFrame.BorderSizePixel = 0; HealthFrame.Position = UDim2.new(0,72,1,0)
+HealthFrame.Size = UDim2.new(1,-72,0,14); HealthFrame.Parent = PlayerInfo
+
+local HI1 = Instance.new("Frame")
+HI1.BackgroundColor3 = Color3.fromRGB(45,45,45); HI1.BorderSizePixel = 0
+HI1.Position = UDim2.new(0,1,0,1); HI1.Size = UDim2.new(1,-2,1,-2); HI1.Parent = HealthFrame
+
+local HI2 = Instance.new("Frame")
+HI2.BackgroundColor3 = Color3.fromRGB(255,255,255); HI2.BorderSizePixel = 0
+HI2.Position = UDim2.new(0,1,0,1); HI2.Size = UDim2.new(1,-2,1,-2); HI2.Parent = HI1
+local g5 = Instance.new("UIGradient", HI2)
+g5.Color = ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(30,30,30)),ColorSequenceKeypoint.new(1,Color3.fromRGB(20,20,20))}
+
+local HealthBarValue = Instance.new("Frame")
+HealthBarValue.BackgroundColor3 = Color3.fromRGB(45,195,45); HealthBarValue.BorderSizePixel = 0
+HealthBarValue.Size = UDim2.new(1,0,1,0); HealthBarValue.Parent = HI2
+local g6 = Instance.new("UIGradient", HealthBarValue)
+g6.Color = ColorSequence.new{ColorSequenceKeypoint.new(0,Color3.fromRGB(255,255,255)),ColorSequenceKeypoint.new(1,Color3.fromRGB(125,125,125))}
+
+local HealthText = Instance.new("TextLabel")
+HealthText.Font = Enum.Font.SourceSans; HealthText.Text = "100/100"
+HealthText.TextColor3 = Color3.fromRGB(180,180,180); HealthText.TextSize = 12
+HealthText.AnchorPoint = Vector2.new(0.5,0.5); HealthText.BackgroundTransparency = 1
+HealthText.BorderSizePixel = 0; HealthText.Position = UDim2.new(0.5,0,0.5,0)
+HealthText.Size = UDim2.new(1,0,1,0); HealthText.Parent = HI2
+Instance.new("UIStroke", HealthText).LineJoinMode = Enum.LineJoinMode.Miter
+
+local InfoFrame = Instance.new("Frame")
+InfoFrame.BackgroundTransparency = 1; InfoFrame.BorderSizePixel = 0
+InfoFrame.Position = UDim2.new(0.27,0,0.029,0); InfoFrame.Size = UDim2.new(0,198,0,31); InfoFrame.Parent = PlayerInfo
+local ll2 = Instance.new("UIListLayout", InfoFrame)
+ll2.Padding = UDim.new(0,2); ll2.SortOrder = Enum.SortOrder.LayoutOrder
+
+local NameLabel = Instance.new("TextLabel")
+NameLabel.Font = Enum.Font.SourceSans; NameLabel.Text = "Player (@username)"
+NameLabel.TextColor3 = Color3.fromRGB(180,180,180); NameLabel.TextSize = 12
+NameLabel.TextXAlignment = Enum.TextXAlignment.Left; NameLabel.TextYAlignment = Enum.TextYAlignment.Top
+NameLabel.BackgroundTransparency = 1; NameLabel.BorderSizePixel = 0
+NameLabel.Size = UDim2.new(0.39,0,0.42,0); NameLabel.Parent = InfoFrame
+Instance.new("UIStroke", NameLabel).LineJoinMode = Enum.LineJoinMode.Miter
+
+local DistanceLabel = Instance.new("TextLabel")
+DistanceLabel.Font = Enum.Font.SourceSans; DistanceLabel.Text = "0 studs"
+DistanceLabel.TextColor3 = Color3.fromRGB(180,180,180); DistanceLabel.TextSize = 12
+DistanceLabel.TextXAlignment = Enum.TextXAlignment.Left; DistanceLabel.TextYAlignment = Enum.TextYAlignment.Top
+DistanceLabel.BackgroundTransparency = 1; DistanceLabel.BorderSizePixel = 0
+DistanceLabel.Size = UDim2.new(0.39,0,0.42,0); DistanceLabel.Parent = InfoFrame
+Instance.new("UIStroke", DistanceLabel).LineJoinMode = Enum.LineJoinMode.Miter
+
+local function updateIndicator()
+    if not showTargetStats or not IndicatorUI then IndicatorUI.Enabled = false return end
+    if aimlockEnabled and Plr and Plr.Character then
+        IndicatorUI.Enabled = true
+        local hum = Plr.Character:FindFirstChildOfClass("Humanoid")
+        if hum then
+            local hp = math.clamp(hum.Health / hum.MaxHealth, 0, 1)
+            HealthBarValue.Size = UDim2.new(hp, 0, 1, 0)
+            HealthText.Text = math.floor(hum.Health) .. "/" .. math.floor(hum.MaxHealth)
+            PlayerIcon.Image = "rbxthumb://type=AvatarHeadShot&id=" .. Plr.UserId .. "&w=420&h=420"
+            NameLabel.Text = Plr.DisplayName .. " (@" .. Plr.Name .. ")"
+            if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") and Plr.Character:FindFirstChild("HumanoidRootPart") then
+                local d = (LocalPlayer.Character.HumanoidRootPart.Position - Plr.Character.HumanoidRootPart.Position).Magnitude
+                DistanceLabel.Text = math.floor(d) .. " studs"
+            end
+        end
+    else
+        IndicatorUI.Enabled = false
+    end
+end
+RunService.RenderStepped:Connect(updateIndicator)
+
+-- ═════════════════════════════════════════
+--   AIMLOCK TOGGLE
+-- ═════════════════════════════════════════
+local function toggleLock()
+    aimlockEnabled = not aimlockEnabled
+    if aimlockEnabled then
+        Plr = getClosest()
+        if not Plr then
+            aimlockEnabled = false
+            return
+        end
+        if showTracer then tracer.Visible = true end
+        if showFOV    then fovCircle.Visible = true end
+        if showWatermark then watermark.Visible = true end
+    else
+        Plr = nil
+        tracer.Visible = false; fovCircle.Visible = false; watermark.Visible = false
+        if IndicatorUI then IndicatorUI.Enabled = false end
+    end
+end
+
+-- Visual update loop
+RunService.RenderStepped:Connect(function()
+    if aimlockEnabled and Plr and Plr.Character and Plr.Character:FindFirstChild("HumanoidRootPart") then
+        local root = Plr.Character.HumanoidRootPart
+        local sp, onScreen = Camera:WorldToViewportPoint(root.Position)
+        if onScreen then
+            if showTracer then
+                if tracerToMouse then
+                    local mp = UserInputService:GetMouseLocation()
+                    tracer.From = Vector2.new(mp.X, mp.Y)
+                else
+                    tracer.From = Camera.ViewportSize / 2
+                end
+                tracer.To = Vector2.new(sp.X, sp.Y); tracer.Visible = true
+            end
+            if showFOV then
+                fovCircle.Position = fovFollowTarget and Vector2.new(sp.X, sp.Y) or Camera.ViewportSize / 2
+                fovCircle.Visible = true
+            end
+            if showWatermark then
+                watermark.Position = Vector2.new(sp.X, sp.Y - 30); watermark.Visible = true
+            end
+        else
+            tracer.Visible = false; fovCircle.Visible = false; watermark.Visible = false
+        end
+    else
+        tracer.Visible = false; fovCircle.Visible = false; watermark.Visible = false
+    end
+end)
+
+-- Prediction loop
+RunService.Stepped:Connect(function()
+    if aimlockEnabled and Plr and Plr.Character and Plr.Character:FindFirstChild("HumanoidRootPart") then
+        local root = Plr.Character.HumanoidRootPart
+        placemarker.CFrame = CFrame.new(root.Position + root.Velocity * accomidationfactor)
+    end
+end)
+
+-- Silent aim (mouse.__index hook)
+local mt = getrawmetatable(Mouse)
+setreadonly(mt, false)
+local old_index = mt.__index
+mt.__index = newcclosure(function(self, key)
+    if key == "Hit" and aimlockEnabled and Plr and Plr.Character and Plr.Character:FindFirstChild("HumanoidRootPart") then
+        local root = Plr.Character.HumanoidRootPart
+        return CFrame.new(root.Position + root.Velocity * accomidationfactor)
+    end
+    return old_index(self, key)
+end)
+setreadonly(mt, true)
+
+-- Lock button
+local lockGui = Instance.new("ScreenGui")
+lockGui.Name = "FruxLockBtn"; lockGui.ResetOnSpawn = false
+lockGui.IgnoreGuiInset = true; lockGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+local lockBtn = Instance.new("ImageButton", lockGui)
+lockBtn.Size = UDim2.new(0,50,0,50); lockBtn.Position = UDim2.new(1,-110,0.5,60)
+lockBtn.BackgroundTransparency = 1; lockBtn.Image = "rbxassetid://84814080051995"
+lockBtn.ScaleType = Enum.ScaleType.Fit; lockBtn.Active = true; lockBtn.Draggable = true
+Instance.new("UICorner", lockBtn).CornerRadius = UDim.new(0,8)
+local lbStroke = Instance.new("UIStroke", lockBtn)
+lbStroke.Color = Color3.fromRGB(100,60,220); lbStroke.Thickness = 2
+
+local function refreshLockBtn()
+    lbStroke.Color = Plr and Color3.fromRGB(60,220,120) or Color3.fromRGB(100,60,220)
+end
+lockBtn.MouseButton1Click:Connect(function() toggleLock() refreshLockBtn() end)
+
+-- ═════════════════════════════════════════
+--   CAMLOCK (NEBULA)
+-- ═════════════════════════════════════════
+getgenv().CamlockSettings = {
+    Enabled = false,
+    HitPart = "HumanoidRootPart",
+    Prediction = 0.06,
+    HorizontalPrediction = 0.13,
+    VerticalPrediction = 0.11,
+    HorizontalStrength = 1,
+    VerticalStrength = 1,
+    CameraSmoothness = 0.12,
+    CameraShake = 0.05,
+    JumpOffset = -1.2
+}
+local CamTarget = nil
+local locking = false
+
+RunService.RenderStepped:Connect(function()
+    if getgenv().CamlockSettings.Enabled and locking and CamTarget and CamTarget.Character and CamTarget.Character:FindFirstChild(getgenv().CamlockSettings.HitPart) then
+        local Part = CamTarget.Character[getgenv().CamlockSettings.HitPart]
+        local Velocity = Part.AssemblyLinearVelocity
+        local PredictedPos = Part.Position + Vector3.new(
+            Velocity.X * getgenv().CamlockSettings.HorizontalPrediction * getgenv().CamlockSettings.HorizontalStrength,
+            Velocity.Y * getgenv().CamlockSettings.VerticalPrediction   * getgenv().CamlockSettings.VerticalStrength + getgenv().CamlockSettings.JumpOffset,
+            Velocity.Z * getgenv().CamlockSettings.HorizontalPrediction * getgenv().CamlockSettings.HorizontalStrength
+        )
+        local Shake = Vector3.new(
+            math.random(-100,100)/100 * getgenv().CamlockSettings.CameraShake,
+            math.random(-100,100)/100 * getgenv().CamlockSettings.CameraShake, 0
+        )
+        Camera.CFrame = Camera.CFrame:Lerp(CFrame.new(Camera.CFrame.Position, PredictedPos + Shake), getgenv().CamlockSettings.CameraSmoothness)
+    end
+end)
+
+-- ═════════════════════════════════════════
+--   HIT DETECTION
+-- ═════════════════════════════════════════
+local hitSoundObject = Instance.new("Sound")
+hitSoundObject.Parent = SoundService
+hitSoundObject.SoundId = HitSounds[selectedHitSound]
+hitSoundObject.Volume = hitSoundVolume
+local lastHealthCache = {}
+
+RunService.PostSimulation:Connect(function()
+    if not aimlockEnabled or not Plr or not Plr.Character or not Plr.Character:FindFirstChild("HumanoidRootPart") then
+        if Plr then lastHealthCache[Plr.UserId] = nil end return
+    end
+    local hum = Plr.Character:FindFirstChildOfClass("Humanoid")
+    if not hum then return end
+    local currentHealth = hum.Health
+    local userId = Plr.UserId
+    local lastHealth = lastHealthCache[userId] or currentHealth
+    if currentHealth < lastHealth and currentHealth > 0 then
+        if hitSoundEnabled then
+            hitSoundObject.SoundId = HitSounds[selectedHitSound]
+            hitSoundObject.Volume = hitSoundVolume
+            hitSoundObject:Play()
+        end
+        if hitEffectEnabled and hit_effects[selectedHitEffect] then
+            hit_effects[selectedHitEffect](Plr.Character.HumanoidRootPart.Position)
+        end
+        if HitLogsEnabled then
+            notifications:Notify(string.format("+1 Hit | Target: %s | Health: %d", Plr.DisplayName, math.floor(currentHealth)))
+        end
+    end
+    lastHealthCache[userId] = currentHealth
+end)
+
+-- ═════════════════════════════════════════
+--   HITBOX EXPANDER
+-- ═════════════════════════════════════════
+local HitboxSettings = { Enabled=false, Size=10, Transparency=0.5, Visualizer=true }
+local HitboxCache = {}
+
+local function RestoreHitboxes()
+    for part, data in pairs(HitboxCache) do
+        if part and part.Parent then
+            part.Size = data.Size; part.Transparency = data.Transparency
+            part.Material = data.Material; part.Color = data.Color; part.CanCollide = false
+        end
+    end
+    table.clear(HitboxCache)
+end
+
+RunService.Heartbeat:Connect(function()
+    if not HitboxSettings.Enabled then return end
+    for part in pairs(HitboxCache) do
+        if not part or not part.Parent then HitboxCache[part] = nil end
+    end
+    for _, plr in ipairs(Players:GetPlayers()) do
+        if plr ~= LocalPlayer and plr.Character then
+            local hum = plr.Character:FindFirstChildOfClass("Humanoid")
+            local hrp = plr.Character:FindFirstChild("HumanoidRootPart")
+            if hum and hrp and hum.Health > 0 then
+                if not HitboxCache[hrp] then
+                    HitboxCache[hrp] = {Size=hrp.Size,Transparency=hrp.Transparency,Material=hrp.Material,Color=hrp.Color}
+                end
+                hrp.CanCollide = false
+                hrp.Size = Vector3.new(HitboxSettings.Size,HitboxSettings.Size,HitboxSettings.Size)
+                if HitboxSettings.Visualizer then
+                    hrp.Material = Enum.Material.ForceField; hrp.Color = Color3.fromRGB(255,0,0)
+                    hrp.Transparency = HitboxSettings.Transparency
+                else
+                    hrp.Transparency = 1
+                end
+            end
+        end
+    end
+end)
+
+-- ═════════════════════════════════════════
+--   LOAD LINORIALIB
+-- ═════════════════════════════════════════
+local Lib      = loadstring(game:HttpGet("https://raw.githubusercontent.com/mstudio45/LinoriaLib/main/Library.lua"))()
+local ThemeMgr = loadstring(game:HttpGet("https://raw.githubusercontent.com/mstudio45/LinoriaLib/main/addons/ThemeManager.lua"))()
+local SaveMgr  = loadstring(game:HttpGet("https://raw.githubusercontent.com/mstudio45/LinoriaLib/main/addons/SaveManager.lua"))()
+
+local Window = Lib:CreateWindow({
+    AutoShow = true,
+    Title = "FruxWare V1 (Buyers Build)",
+    MenuFadeTime = 0.2,
+    TabPadding = 8,
+    Center = true,
+})
+
+local TabTrigger  = Window:AddTab("Triggerbot")
+local TabLock     = Window:AddTab("Lock")
+local TabCamera   = Window:AddTab("Camera")
+local TabRagebot  = Window:AddTab("Ragebot")
+local TabVisuals  = Window:AddTab("Visuals")
+local TabMisc     = Window:AddTab("Misc")
+local TabConfigs  = Window:AddTab("Configs")
+
+-- ═════════════════════════════════════════
+--         TRIGGERBOT TAB
+-- ═════════════════════════════════════════
+local GBTrigger = TabTrigger:AddLeftGroupbox("Triggerbot")
+local GBHitbox  = TabTrigger:AddRightGroupbox("Hitbox Expander")
+
+GBTrigger:AddToggle("tbEnabled", {Text="Enable Triggerbot", Default=false, Callback=function(v) getgenv().TB_Settings.TriggerEnabled = v end})
+GBTrigger:AddSlider("tbDelay",   {Text="Trigger Delay",     Default=0.05, Min=0,  Max=0.5,  Rounding=3, Callback=function(v) getgenv().TB_Settings.TriggerDelay = v end})
+GBTrigger:AddSlider("tbFOV",     {Text="Trigger FOV",       Default=120,  Min=10, Max=300,  Rounding=0, Callback=function(v) getgenv().TB_Settings.TriggerFOV = v end})
+GBTrigger:AddToggle("tbKnife",   {Text="Melee Check",       Default=true, Callback=function(v) getgenv().TB_Settings.KnifeCheck = v end})
+GBTrigger:AddToggle("tbFF",      {Text="ForceField Check",  Default=true, Callback=function(v) getgenv().TB_Settings.ForceFieldCheck = v end})
+GBTrigger:AddToggle("tbKnocked", {Text="Knocked Check",     Default=true, Callback=function(v) getgenv().TB_Settings.KnockedCheck = v end})
+GBTrigger:AddToggle("tbAmmo",    {Text="Ammo Check",        Default=true, Callback=function(v) getgenv().TB_Settings.AmmoCheck = v end})
+
+GBHitbox:AddToggle("hbEnabled", {Text="Enable Hitbox Expander", Default=false, Callback=function(v) HitboxSettings.Enabled = v if not v then RestoreHitboxes() end end})
+GBHitbox:AddSlider("hbSize",    {Text="Hitbox Size",  Default=10, Min=2,  Max=30,  Rounding=0,   Callback=function(v) HitboxSettings.Size = v end})
+GBHitbox:AddToggle("hbVisual",  {Text="Show Visualizer", Default=true, Callback=function(v) HitboxSettings.Visualizer = v end})
+GBHitbox:AddSlider("hbTrans",   {Text="Visualizer Transparency", Default=50, Min=0, Max=100, Rounding=0, Callback=function(v) HitboxSettings.Transparency = v/100 end})
+
+-- ═════════════════════════════════════════
+--         LOCK TAB
+-- ═════════════════════════════════════════
+local GBAim     = TabLock:AddLeftGroupbox("Aimlock")
+local GBAimSet  = TabLock:AddLeftGroupbox("Aimlock Settings")
+
+GBAim:AddToggle("lockEnabled", {
+    Text="Enable Aimlock", Default=false,
+    Callback=function(v)
+        if v ~= aimlockEnabled then toggleLock() end
+        refreshLockBtn()
+    end
+})
+GBAim:AddInput("lockPred", {Text="Prediction", Default="0.06", Numeric=true, Finished=true,
+    Callback=function(v) local n = tonumber(v) if n and n >= 0 then accomidationfactor = n end end})
+GBAim:AddButton({Text="Spawn Lock Button", Func=function()
+    local old = CoreGui:FindFirstChild("FruxExtortGUI") if old then old:Destroy() end
+    local gui = Instance.new("ScreenGui"); local btn = Instance.new("ImageButton"); local corner = Instance.new("UICorner")
+    gui.Name = "FruxExtortGUI"; gui.Parent = CoreGui; gui.ResetOnSpawn = false
+    btn.Parent = gui; btn.Active = true; btn.Draggable = true
+    btn.BackgroundColor3 = Color3.fromRGB(20,20,20); btn.BackgroundTransparency = 0.35
+    btn.Size = UDim2.new(0,90,0,90); btn.Image = "rbxassetid://90777812714091"
+    btn.Position = UDim2.new(0.5,-45,0.5,-45)
+    corner.CornerRadius = UDim.new(0.2,0); corner.Parent = btn
+    btn.MouseButton1Click:Connect(function() toggleLock() refreshLockBtn() end)
+end})
+
+GBAimSet:AddSlider("lockFOVSize",  {Text="FOV Size", Default=60, Min=20, Max=300, Rounding=0, Callback=function(v) fovRadius = v fovCircle.Radius = v end})
+GBAimSet:AddToggle("lockWatermark",{Text="Show Watermark",   Default=true, Callback=function(v) showWatermark = v end})
+GBAimSet:AddToggle("lockTracer",   {Text="Show Tracer",      Default=true, Callback=function(v) showTracer = v end})
+GBAimSet:AddDropdown("lockTracerMode", {Values={"To Mouse","To Screen Center"}, Default=1, Text="Tracer From", Callback=function(v) tracerToMouse = (v == "To Mouse") end})
+GBAimSet:AddToggle("lockFOVShow",  {Text="Show FOV Circle",  Default=true, Callback=function(v) showFOV = v end})
+GBAimSet:AddDropdown("lockFOVMode",{Values={"Follow Target","Screen Center"}, Default=1, Callback=function(v) fovFollowTarget = (v == "Follow Target") end})
+GBAimSet:AddToggle("lockStats",    {Text="Show Target Stats",Default=true, Callback=function(v) showTargetStats = v if not v and IndicatorUI then IndicatorUI.Enabled = false end end})
+GBAimSet:AddToggle("lockHitSound", {Text="Enable Hitsound",  Default=true, Callback=function(v) hitSoundEnabled = v end})
+GBAimSet:AddDropdown("lockHitSoundType", {
+    Values={"Bameware","Bell","Bubble","Pick","Pop","Rust","Sans","Fart","Big","Vine","Bruh","Skeet","Neverlose","Fatality","Bonk","Minecraft","Osu","VineBoom","MetalPipe"},
+    Default="Skeet", Text="Hitsound Type", Callback=function(v) selectedHitSound = v end})
+GBAimSet:AddSlider("lockHitVol",   {Text="Hitsound Volume", Default=50, Min=0, Max=100, Rounding=1, Callback=function(v) hitSoundVolume = v/100 end})
+GBAimSet:AddToggle("lockHitEffect",{Text="Enable Hit Effect", Default=true, Callback=function(v) hitEffectEnabled = v end})
+GBAimSet:AddDropdown("lockHitEffectType", {Values={"Confetti","Bubble"}, Default="Confetti", Text="Hit Effect Type", Callback=function(v) selectedHitEffect = v end})
+GBAimSet:AddToggle("lockHitLogs",  {Text="Enable Hit Logs",  Default=true, Callback=function(v) HitLogsEnabled = v end})
+
+-- ═════════════════════════════════════════
+--         CAMERA TAB (NEBULA CAMLOCK)
+-- ═════════════════════════════════════════
+local GBCam = TabCamera:AddLeftGroupbox("Camlock")
+local GBCamBtn = TabCamera:AddRightGroupbox("Camlock Button")
+
+GBCam:AddToggle("camEnabled", {Text="Enable Camlock", Default=false,
+    Callback=function(v)
+        getgenv().CamlockSettings.Enabled = v
+        if not v then CamTarget = nil locking = false end
+    end})
+GBCam:AddInput("camPred",  {Text="Prediction", Default="0.06", Numeric=true, Finished=true, Callback=function(v) local n=tonumber(v) if n then getgenv().CamlockSettings.Prediction=n end end})
+GBCam:AddSlider("camHPred",{Text="Horizontal Prediction", Default=0.13, Min=0, Max=1, Rounding=3, Callback=function(v) getgenv().CamlockSettings.HorizontalPrediction=v end})
+GBCam:AddSlider("camVPred",{Text="Vertical Prediction",   Default=0.11, Min=0, Max=1, Rounding=3, Callback=function(v) getgenv().CamlockSettings.VerticalPrediction=v end})
+GBCam:AddSlider("camHStr", {Text="Horizontal Strength",   Default=1,    Min=0, Max=5, Rounding=2, Callback=function(v) getgenv().CamlockSettings.HorizontalStrength=v end})
+GBCam:AddSlider("camVStr", {Text="Vertical Strength",     Default=1,    Min=0, Max=5, Rounding=2, Callback=function(v) getgenv().CamlockSettings.VerticalStrength=v end})
+GBCam:AddSlider("camSmooth",{Text="Camera Smoothness",    Default=0.12, Min=0.01, Max=1, Rounding=3, Callback=function(v) getgenv().CamlockSettings.CameraSmoothness=v end})
+GBCam:AddSlider("camShake",{Text="Camera Shake",          Default=0.05, Min=0, Max=1, Rounding=3, Callback=function(v) getgenv().CamlockSettings.CameraShake=v end})
+GBCam:AddSlider("camJump", {Text="Jump Offset",           Default=-1.2, Min=-5, Max=5, Rounding=2, Callback=function(v) getgenv().CamlockSettings.JumpOffset=v end})
+
+GBCamBtn:AddButton({Text="Create Camlock Button", Func=function()
+    local old = CoreGui:FindFirstChild("FruxCamlockGUI") if old then old:Destroy() end
+    local gui = Instance.new("ScreenGui"); local btn = Instance.new("ImageButton"); local corner = Instance.new("UICorner")
+    gui.Name = "FruxCamlockGUI"; gui.Parent = CoreGui; gui.ResetOnSpawn = false
+    btn.Name = "LockButton"; btn.Parent = gui; btn.Active = true; btn.Draggable = true
+    btn.BackgroundColor3 = Color3.fromRGB(20,20,20); btn.BackgroundTransparency = 0.35
+    btn.Size = UDim2.new(0,90,0,90); btn.Image = "rbxassetid://72196083151319"
+    btn.Position = UDim2.new(0.5,-25,0.5,-25)
+    corner.CornerRadius = UDim.new(0.2,0); corner.Parent = btn
+    btn.MouseButton1Click:Connect(function()
+        locking = not locking
+        if locking then
+            CamTarget = getClosest()
+            btn.Image = "rbxassetid://15178561786"
+        else
+            CamTarget = nil
+            btn.Image = "rbxassetid://72196083151319"
+        end
+    end)
+end})
+
+-- ═════════════════════════════════════════
+--         RAGEBOT TAB
+-- ═════════════════════════════════════════
+local GBStrafe     = TabRagebot:AddLeftGroupbox("Target Strafe")
+local GBRepFreeze  = TabRagebot:AddRightGroupbox("Replication Freeze")
+local GBAutoArmor  = TabRagebot:AddRightGroupbox("Auto Armor")
+local GBCFrameSpd  = TabRagebot:AddRightGroupbox("CFrame Speed")
+local GBGunMods    = TabRagebot:AddRightGroupbox("Gun Mods")
+local GBAutoShoot  = TabRagebot:AddLeftGroupbox("Auto Shoot")
+local GBNetDesync  = TabRagebot:AddLeftGroupbox("Network Desync")
+local GBVelDesync  = TabRagebot:AddLeftGroupbox("Velocity Desync")
+
+-- Target Strafe
+getgenv().TargetStrafeSettings = {Enabled=false, Speed=4, Distance=10, Height=3, Mode="Orbit"}
+GBStrafe:AddToggle("strafeEnabled", {Text="Enable Target Strafe", Default=false, Callback=function(v) getgenv().TargetStrafeSettings.Enabled=v end})
+GBStrafe:AddSlider("strafeSpeed",   {Text="Speed",    Default=4,  Min=1,  Max=20, Rounding=1, Callback=function(v) getgenv().TargetStrafeSettings.Speed=v end})
+GBStrafe:AddSlider("strafeDist",    {Text="Distance", Default=10, Min=1,  Max=50, Rounding=1, Callback=function(v) getgenv().TargetStrafeSettings.Distance=v end})
+GBStrafe:AddSlider("strafeHeight",  {Text="Height",   Default=3,  Min=0,  Max=20, Rounding=1, Callback=function(v) getgenv().TargetStrafeSettings.Height=v end})
+GBStrafe:AddDropdown("strafeMode",  {Values={"Orbit","Random"}, Default="Orbit", Text="Mode", Callback=function(v) getgenv().TargetStrafeSettings.Mode=v end})
+
+local strafeAngle = 0
+RunService.RenderStepped:Connect(function(dt)
+    local target = Plr
+    if getgenv().TargetStrafeSettings.Enabled and target and target.Character and target.Character:FindFirstChild("HumanoidRootPart") then
+        local root = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+        local targetRoot = target.Character.HumanoidRootPart
+        if root then
+            local dist = getgenv().TargetStrafeSettings.Distance
+            local speed = getgenv().TargetStrafeSettings.Speed
+            local height = getgenv().TargetStrafeSettings.Height
+            if getgenv().TargetStrafeSettings.Mode == "Orbit" then
+                strafeAngle = strafeAngle + speed * dt
+                root.CFrame = CFrame.new(targetRoot.Position + Vector3.new(math.cos(strafeAngle)*dist, height, math.sin(strafeAngle)*dist), targetRoot.Position)
+            else
+                strafeAngle = math.random() * math.pi * 2
+                root.CFrame = CFrame.new(targetRoot.Position + Vector3.new(math.cos(strafeAngle)*dist, height, math.sin(strafeAngle)*dist), targetRoot.Position)
+            end
+        end
+    end
+end)
+
+-- Replication Freeze
+local repFreezeEnabled = false
+local repStrength = 0
+GBRepFreeze:AddLabel("(resets you - can be bugged)")
+GBRepFreeze:AddToggle("repEnabled", {Text="Enable Replication Freeze", Default=false, Callback=function(v)
+    repFreezeEnabled = v
+    if v then
+        coroutine.wrap(function()
+            if not LocalPlayer.Character or not LocalPlayer.Character:FindFirstChild("Humanoid") then
+                LocalPlayer.CharacterAdded:Wait()
+            end
+            local Char = LocalPlayer.Character
+            local Hum = Char:WaitForChild("Humanoid")
+            local LastPivot = Char:GetPivot()
+            setfflag("NextGenReplicatorEnabledWrite4","true")
+            Char:BreakJoints(); Hum.Health = 0
+            Hum:TakeDamage(Hum.MaxHealth); Hum:ChangeState("Dead")
+            LocalPlayer.CharacterAdded:Wait(); task.wait(0.2)
+            if LocalPlayer.Character then LocalPlayer.Character:PivotTo(LastPivot) end
+        end)()
+    end
+end})
+GBRepFreeze:AddSlider("repStrength", {Text="Strength", Default=0, Min=0, Max=100, Rounding=1, Callback=function(v) repStrength = v end})
+
+-- Auto Armor
+local autoArmorEnabled = false
+local armorDistance = 100
+local armorSpeed = 0.1
+GBAutoArmor:AddToggle("autoArmorEnabled", {Text="Enable Auto Armor", Default=false, Callback=function(v) autoArmorEnabled=v end})
+GBAutoArmor:AddSlider("autoArmorDist",    {Text="Distance", Default=100, Min=10, Max=300, Rounding=1, Callback=function(v) armorDistance=v end})
+GBAutoArmor:AddSlider("autoArmorSpeed",   {Text="Speed",    Default=0.1, Min=0.01, Max=1, Rounding=2, Callback=function(v) armorSpeed=v end})
+
+local cloneref = getgenv().cloneref or function(...) return ... end
+local fireclickdetector = getgenv().fireclickdetector or function(...) return nil end
+
+RunService.PostSimulation:Connect(function()
+    if not autoArmorEnabled then return end
+    local char = LocalPlayer.Character
+    local hrp = char and char:FindFirstChild("HumanoidRootPart")
+    if not hrp then return end
+    for _, folderName in ipairs({"Ignored","MAP","Blacklisted"}) do
+        local Folder = workspace:FindFirstChild(folderName)
+        if Folder then
+            for _, shopName in ipairs({"Shop","Shops","Pads","BuyPads","Bought"}) do
+                local Shop = Folder:FindFirstChild(shopName)
+                if Shop then
+                    for _, Child in ipairs(Shop:GetChildren()) do
+                        if Child.Name:lower():find("armor") and Child:IsA("Model") then
+                            local cd = Child:FindFirstChildOfClass("ClickDetector")
+                            local Head = Child:FindFirstChild("Head") or Child:FindFirstChild("Part")
+                            if cd and Head and Head:IsA("BasePart") and (Head.Position - hrp.Position).Magnitude <= armorDistance then
+                                fireclickdetector(cd); task.wait(armorSpeed)
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+end)
+
+-- CFrame Speed
+local cframeEnabled = false
+local cframeSpeed = 50
+local cframeButtonInjected = false
+GBCFrameSpd:AddToggle("cframeEnabled", {Text="Enable CFrame Speed", Default=false, Callback=function(v) cframeEnabled=v end})
+GBCFrameSpd:AddSlider("cframeSpeed",   {Text="Speed", Default=50, Min=10, Max=500, Rounding=1, Callback=function(v) cframeSpeed=v end})
+GBCFrameSpd:AddButton({Text="Create CFrame Button", Func=function()
+    if cframeButtonInjected then return end
+    cframeButtonInjected = true
+    local gui = Instance.new("ScreenGui"); gui.Name = "CFrameButtonGUI"; gui.Parent = CoreGui
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(0,140,0,50); btn.Position = UDim2.new(0.5,-70,0.5,-25)
+    btn.Text = "CFrame: OFF"; btn.BackgroundColor3 = Color3.fromRGB(50,150,50)
+    btn.TextColor3 = Color3.fromRGB(255,255,255); btn.Active = true; btn.Draggable = true; btn.Parent = gui
+    local active = false
+    btn.MouseButton1Click:Connect(function()
+        active = not active; cframeEnabled = active
+        btn.Text = active and "CFrame: ON" or "CFrame: OFF"
+        btn.BackgroundColor3 = active and Color3.fromRGB(150,50,50) or Color3.fromRGB(50,150,50)
+    end)
+end})
+
+local cframeChar = LocalPlayer.Character
+local cframeRoot = cframeChar and cframeChar:FindFirstChild("HumanoidRootPart")
+local cframeHum  = cframeChar and cframeChar:FindFirstChildOfClass("Humanoid")
+LocalPlayer.CharacterAdded:Connect(function(c)
+    cframeChar = c; cframeRoot = c:WaitForChild("HumanoidRootPart"); cframeHum = c:WaitForChild("Humanoid")
+end)
+RunService.RenderStepped:Connect(function(delta)
+    if not cframeEnabled or not cframeRoot or not cframeHum or cframeHum.Health <= 0 then return end
+    local dir = cframeHum.MoveDirection
+    if dir.Magnitude > 0 then cframeRoot.CFrame = cframeRoot.CFrame + dir.Unit * cframeSpeed * delta end
+end)
+
+-- Gun Mods
+local GBGunModsData = {autoPatchEnabled=false}
+local patchedConnections = {}
+getgenv().SpreadMod = {BulletSpread={Enabled=false, Amount=100}}
+
+local oldRandom
+oldRandom = hookfunction(math.random, function(...)
+    local args = {...}
+    if checkcaller() then return oldRandom(...) end
+    if (#args==0) or (args[1]==-0.05 and args[2]==0.05) or (args[1]==-0.1) or (args[1]==-0.05) then
+        if getgenv().SpreadMod.BulletSpread.Enabled then
+            return oldRandom(...) * (getgenv().SpreadMod.BulletSpread.Amount / 100)
+        else return oldRandom(...) end
+    end
+    return oldRandom(...)
+end)
+
+GBGunMods:AddToggle("rapidFire",   {Text="Rapid Fire",          Default=false, Callback=function(v) getgenv().autoPatchEnabled=v end})
+GBGunMods:AddToggle("bulletManip", {Text="Bullet Manipulation", Default=false, Callback=function(v) if v then else end end})
+GBGunMods:AddToggle("magicBullet", {Text="Magic Bullet",        Default=false, Callback=function(v)
+    if v then
+        local Ignored = workspace:FindFirstChild("Ignored")
+        if Ignored then
+            for _, fn in ipairs({"Vehicles","MAP"}) do
+                local f = workspace:FindFirstChild(fn)
+                if f then f.Parent = Ignored end
+            end
+        end
+    end
+end})
+GBGunMods:AddToggle("spreadMod",  {Text="Spread Modification", Default=false, Callback=function(v) getgenv().SpreadMod.BulletSpread.Enabled=v end})
+GBGunMods:AddSlider("spreadAmt",  {Text="Spread Amount", Default=100, Min=0, Max=100, Rounding=1, Callback=function(v) getgenv().SpreadMod.BulletSpread.Amount=v end})
+
+-- Auto Shoot
+getgenv().AutoShootEnabled = false
+getgenv().AutoShootDelay = 0.1
+GBAutoShoot:AddToggle("autoShootEnabled", {Text="Enable Auto Shoot", Default=false, Callback=function(v) getgenv().AutoShootEnabled=v end})
+GBAutoShoot:AddSlider("autoShootDelay",   {Text="Delay (ms)", Default=100, Min=10, Max=1000, Rounding=0, Callback=function(v) getgenv().AutoShootDelay=v/1000 end})
+GBAutoShoot:AddButton({Text="Create Auto Shoot Button", Func=function()
+    local gui = Instance.new("ScreenGui"); gui.Name="AutoShootGUI"; gui.ResetOnSpawn=false; gui.Parent=CoreGui
+    local btn = Instance.new("TextButton")
+    btn.Size=UDim2.new(0,120,0,50); btn.Position=UDim2.new(0.4,0,0.8,0)
+    btn.BackgroundColor3=Color3.fromRGB(255,50,50); btn.TextColor3=Color3.fromRGB(255,255,255)
+    btn.Text="Auto Shoot: OFF"; btn.Font=Enum.Font.SourceSansBold; btn.TextSize=20
+    btn.Active=true; btn.Draggable=true; btn.Parent=gui
+    local function GetGun()
+        local char = LocalPlayer.Character; if not char then return end
+        for _, v in pairs(char:GetChildren()) do
+            if v:IsA("Tool") and (v:FindFirstChild("Ammo") or v:FindFirstChild("FireEvent") or v:FindFirstChild("RemoteEvent")) then return v end
+        end
+    end
+    RunService.Heartbeat:Connect(function()
+        if getgenv().AutoShootEnabled then
+            local tool = GetGun()
+            if tool then
+                pcall(function()
+                    if tool:FindFirstChild("RemoteEvent") then tool.RemoteEvent:FireServer()
+                    elseif tool:FindFirstChild("FireEvent") then tool.FireEvent:FireServer()
+                    else tool:Activate() end
+                end)
+                task.wait(getgenv().AutoShootDelay)
+            end
+        end
+    end)
+    btn.MouseButton1Click:Connect(function()
+        getgenv().AutoShootEnabled = not getgenv().AutoShootEnabled
+        if getgenv().AutoShootEnabled then
+            btn.BackgroundColor3=Color3.fromRGB(50,255,50); btn.Text="Auto Shoot: ON"
+        else
+            btn.BackgroundColor3=Color3.fromRGB(255,50,50); btn.Text="Auto Shoot: OFF"
+        end
+    end)
+end})
+
+-- Network Desync
+getgenv().NetworkDesyncEnabled = false
+getgenv().NetworkDesyncStrength = 0.1
+GBNetDesync:AddToggle("netDesyncEnabled",  {Text="Enable Network Desync", Default=false, Callback=function(v) getgenv().NetworkDesyncEnabled=v end})
+GBNetDesync:AddSlider("netDesyncStrength", {Text="Strength", Default=0.1, Min=0.01, Max=1, Rounding=2, Callback=function(v) getgenv().NetworkDesyncStrength=v end})
+
+local netChar = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+local netHum  = netChar:FindFirstChildOfClass("Humanoid") or netChar:WaitForChild("Humanoid",60)
+local netRoot = netHum and netHum.RootPart or netChar:WaitForChild("HumanoidRootPart",60)
+local netSleeping = false
+RunService.PostSimulation:Connect(function()
+    if not getgenv().NetworkDesyncEnabled then return end
+    if netChar and netHum and netRoot then
+        sethiddenproperty(netRoot,"NetworkIsSleeping",netSleeping)
+        netSleeping = not netSleeping
+        task.wait(getgenv().NetworkDesyncStrength)
+    end
+end)
+LocalPlayer.CharacterAdded:Connect(function(c) netChar=c; netHum=c:WaitForChild("Humanoid",60); netRoot=netHum.RootPart or c:WaitForChild("HumanoidRootPart",60) end)
+LocalPlayer.CharacterRemoving:Connect(function() netChar=nil; netHum=nil; netRoot=nil end)
+
+-- Velocity Desync
+getgenv().VelocityDesyncEnabled = false
+getgenv().VelocityDesyncMax = 16384
+GBVelDesync:AddToggle("velDesyncEnabled", {Text="Enable Velocity Desync", Default=false, Callback=function(v) getgenv().VelocityDesyncEnabled=v end})
+GBVelDesync:AddSlider("velDesyncMax",     {Text="Max Velocity", Default=16384, Min=1000, Max=50000, Rounding=0, Callback=function(v) getgenv().VelocityDesyncMax=v end})
+
+local velChar = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+local velHum  = velChar:FindFirstChildOfClass("Humanoid") or velChar:WaitForChild("Humanoid",60)
+local velRoot = velHum and velHum.RootPart or velChar:WaitForChild("HumanoidRootPart",60)
+local velSaved = {Velocity=Vector3.new(), AssemblyLinear=Vector3.new(), Rot=Vector3.new()}
+task.spawn(function() while true do math.randomseed(tick()) task.wait(1) end end)
+RunService.Heartbeat:Connect(function()
+    if not getgenv().VelocityDesyncEnabled then return end
+    if velChar and velHum and velRoot then
+        local M = getgenv().VelocityDesyncMax
+        velSaved.Velocity = velRoot.Velocity; velSaved.Rot = velRoot.RotVelocity; velSaved.AssemblyLinear = velRoot.AssemblyLinearVelocity
+        local function rv() return Vector3.new(math.random(-M,M),math.random(-M,M),math.random(-M,M)) end
+        velRoot.Velocity = rv(); velRoot.RotVelocity = rv(); velRoot.AssemblyLinearVelocity = rv()
+        RunService.PreRender:Wait()
+        if velChar and velHum and velRoot then
+            velRoot.Velocity = velSaved.Velocity; velRoot.RotVelocity = velSaved.Rot; velRoot.AssemblyLinearVelocity = velSaved.AssemblyLinear
+        end
+    end
+end)
+LocalPlayer.CharacterAdded:Connect(function(c) velChar=c; velHum=c:WaitForChild("Humanoid",60); velRoot=velHum.RootPart or c:WaitForChild("HumanoidRootPart",60) end)
+LocalPlayer.CharacterRemoving:Connect(function() velChar=nil; velHum=nil; velRoot=nil end)
+
+-- ═════════════════════════════════════════
+--         VISUALS TAB
+-- ═════════════════════════════════════════
+local GBPlayerESP = TabVisuals:AddLeftGroupbox("Player ESP")
+local GBColorCorr = TabVisuals:AddRightGroupbox("Color Correction")
+local GBTrail     = TabVisuals:AddLeftGroupbox("Rainbow Trail")
+
+-- ESP Drawing system
+local ESPScreenGui = Instance.new("ScreenGui")
+ESPScreenGui.Name = "FruxESP"; ESPScreenGui.IgnoreGuiInset = true
+ESPScreenGui.DisplayOrder = 999999; ESPScreenGui.Parent = CoreGui
+
+local ESPDrawing = {}
+function ESPDrawing.new(Type)
+    if Type == "Square" then
+        local frame = Instance.new("Frame"); frame.BackgroundTransparency=1; frame.BorderSizePixel=0; frame.Visible=false; frame.Parent=ESPScreenGui
+        local stroke = Instance.new("UIStroke"); stroke.Thickness=1; stroke.Parent=frame
+        return {
+            Set=function(_,props)
+                if props.Visible~=nil then frame.Visible=props.Visible end
+                if props.Position then frame.Position=UDim2.fromOffset(props.Position.X,props.Position.Y) end
+                if props.Size then frame.Size=UDim2.fromOffset(props.Size.X,props.Size.Y) end
+                if props.Color then stroke.Color=props.Color end
+            end,
+            Reset=function() frame.Visible=false; frame.Position=UDim2.fromOffset(0,0); frame.Size=UDim2.fromOffset(0,0) end,
+            Remove=function() frame:Destroy() end
+        }
+    elseif Type == "Text" then
+        local label = Instance.new("TextLabel"); label.BackgroundTransparency=1; label.Font=Enum.Font.Code
+        label.TextSize=13; label.TextStrokeTransparency=0; label.Visible=false; label.Parent=ESPScreenGui
+        return {
+            Set=function(_,props)
+                if props.Visible~=nil then label.Visible=props.Visible end
+                if props.Position then label.Position=UDim2.fromOffset(props.Position.X,props.Position.Y) end
+                if props.Text then label.Text=props.Text end
+                if props.Color then label.TextColor3=props.Color end
+                if props.Size then label.TextSize=props.Size end
+            end,
+            Reset=function() label.Visible=false; label.Position=UDim2.fromOffset(0,0); label.Text="" end,
+            Remove=function() label:Destroy() end
+        }
+    end
+end
+
+local ESPConfig = {
+    Box   = {Enable=true, Color=Color3.fromRGB(255,255,255), WidthScale=0.6, HeightScale=1.0},
+    Text  = {
+        Name   = {Enable=true, Color=Color3.fromRGB(255,255,255), Teamcheck=false},
+        Studs  = {Enable=true, Color=Color3.fromRGB(255,255,255)},
+        Tool   = {Enable=true, Color=Color3.fromRGB(255,255,255)},
+        Health = {Enable=true, Color=Color3.fromRGB(255,255,255)},
+    },
+    Bars  = {Health = {Enable=true, Color=Color3.fromRGB(117,182,105)}}
+}
+
+local ESPCache = {}
+local function CreateESP(player)
+    if player == LocalPlayer then return end
+    ESPCache[player] = {
+        Box     = {Main=ESPDrawing.new("Square"), Outline=ESPDrawing.new("Square"), Inline=ESPDrawing.new("Square")},
+        Text    = {Name=ESPDrawing.new("Text"),   Studs=ESPDrawing.new("Text"),     Tool=ESPDrawing.new("Text"), Health=ESPDrawing.new("Text")},
+        HealthBar = {Fill=ESPDrawing.new("Square"), Outline=ESPDrawing.new("Square")}
+    }
+end
+local function RemoveESP(player)
+    if ESPCache[player] then
+        for _,group in pairs(ESPCache[player]) do for _,obj in pairs(group) do obj:Remove() end end
+        ESPCache[player] = nil
+    end
+end
+for _,p in ipairs(Players:GetPlayers()) do CreateESP(p) end
+Players.PlayerAdded:Connect(CreateESP)
+Players.PlayerRemoving:Connect(RemoveESP)
+
+RunService.RenderStepped:Connect(function()
+    for player, esp in pairs(ESPCache) do
+        local char = player.Character
+        local hum  = char and char:FindFirstChildOfClass("Humanoid")
+        local root = char and char:FindFirstChild("HumanoidRootPart")
+        local head = char and char:FindFirstChild("Head")
+        if not char or not hum or not root or hum.Health <= 0 then
+            for _,g in pairs(esp) do for _,o in pairs(g) do o:Reset() end end continue
+        end
+        if ESPConfig.Text.Name.Teamcheck and player.Team == LocalPlayer.Team then
+            for _,g in pairs(esp) do for _,o in pairs(g) do o:Reset() end end continue
+        end
+        local top3D, topOn = Camera:WorldToViewportPoint(head.Position + Vector3.new(0,0.5,0))
+        local bot3D, botOn = Camera:WorldToViewportPoint(root.Position - Vector3.new(0,3,0))
+        if not (topOn or botOn) or top3D.Z <= 0 or bot3D.Z <= 0 then
+            for _,g in pairs(esp) do for _,o in pairs(g) do o:Reset() end end continue
+        end
+        local height = math.abs(top3D.Y - bot3D.Y)
+        if height < 8 then continue end
+        local sH = height * ESPConfig.Box.HeightScale
+        local sW = height * ESPConfig.Box.WidthScale
+        local boxPos  = Vector2.new(top3D.X - sW/2, top3D.Y)
+        local boxSize = Vector2.new(sW, sH)
+        if ESPConfig.Box.Enable then
+            esp.Box.Main:Set({Visible=true,Position=boxPos,Size=boxSize,Color=ESPConfig.Box.Color})
+            esp.Box.Outline:Set({Visible=true,Position=boxPos-Vector2.new(1,1),Size=boxSize+Vector2.new(2,2),Color=Color3.new(0,0,0)})
+            esp.Box.Inline:Set({Visible=true,Position=boxPos+Vector2.new(1,1),Size=boxSize-Vector2.new(2,2),Color=Color3.new(0,0,0)})
+        else esp.Box.Main:Reset(); esp.Box.Outline:Reset(); esp.Box.Inline:Reset() end
+        if ESPConfig.Text.Name.Enable then
+            esp.Text.Name:Set({Visible=true,Text=player.DisplayName,Position=Vector2.new(top3D.X,boxPos.Y-18),Color=ESPConfig.Text.Name.Color})
+        else esp.Text.Name:Reset() end
+        if ESPConfig.Text.Studs.Enable and LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+            local d = math.floor((root.Position - LocalPlayer.Character.HumanoidRootPart.Position).Magnitude)
+            esp.Text.Studs:Set({Visible=true,Text=d.." studs",Position=Vector2.new(top3D.X,bot3D.Y+4),Color=ESPConfig.Text.Studs.Color})
+        else esp.Text.Studs:Reset() end
+        if ESPConfig.Text.Tool.Enable then
+            local tool = char:FindFirstChildOfClass("Tool")
+            esp.Text.Tool:Set({Visible=true,Text=tool and tool.Name or "None",Position=Vector2.new(top3D.X,bot3D.Y+18),Color=ESPConfig.Text.Tool.Color})
+        else esp.Text.Tool:Reset() end
+        if ESPConfig.Text.Health.Enable then
+            esp.Text.Health:Set({Visible=true,Text=math.floor(hum.Health).."%",Position=Vector2.new(boxPos.X-30,boxPos.Y+(1-hum.Health/hum.MaxHealth)*sH),Color=ESPConfig.Text.Health.Color})
+        else esp.Text.Health:Reset() end
+        if ESPConfig.Bars.Health.Enable then
+            local pct = math.clamp(hum.Health/hum.MaxHealth,0,1)
+            local bx = boxPos.X - 8
+            esp.HealthBar.Outline:Set({Visible=true,Position=Vector2.new(bx-1,boxPos.Y-1),Size=Vector2.new(6,sH+2),Color=Color3.new(0,0,0)})
+            esp.HealthBar.Fill:Set({Visible=true,Position=Vector2.new(bx,boxPos.Y+(1-pct)*sH),Size=Vector2.new(4,pct*sH),Color=ESPConfig.Bars.Health.Color})
+        else esp.HealthBar.Fill:Reset(); esp.HealthBar.Outline:Reset() end
+    end
+end)
+
+-- Chams (Highlight)
+local ChamsConfig = {Enabled=false, FillTransparency=0.5, OutlineTransparency=0}
+local PURPLE = Color3.fromRGB(170,0,255)
+local Highlights = {}
+local function CreateHighlight(player)
+    if player == LocalPlayer then return end
+    local hl = Instance.new("Highlight"); hl.Name="FruxChams"
+    hl.FillColor=PURPLE; hl.OutlineColor=PURPLE; hl.Enabled=false; hl.Parent=CoreGui
+    Highlights[player] = hl
+end
+local function RemoveHighlight(player)
+    if Highlights[player] then Highlights[player]:Destroy(); Highlights[player]=nil end
+end
+for _,p in ipairs(Players:GetPlayers()) do CreateHighlight(p) end
+Players.PlayerAdded:Connect(CreateHighlight)
+Players.PlayerRemoving:Connect(RemoveHighlight)
+RunService.RenderStepped:Connect(function()
+    for player, hl in pairs(Highlights) do
+        local char = player.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        if not ChamsConfig.Enabled or not char or not hum or hum.Health <= 0 then hl.Enabled=false continue end
+        hl.Adornee=char; hl.Enabled=true
+        hl.FillTransparency=ChamsConfig.FillTransparency; hl.OutlineTransparency=ChamsConfig.OutlineTransparency
+    end
+end)
+
+-- Color Correction
+local colorCorrection = Instance.new("ColorCorrectionEffect")
+colorCorrection.Name = "FruxColorCorrection"; colorCorrection.Parent = Lighting
+colorCorrection.Enabled = false; colorCorrection.Saturation = 0; colorCorrection.Contrast = 1; colorCorrection.Brightness = 0
+
+-- Rainbow Trail
+local TrailConfig = {Enabled=false, Thickness=0.2, FadeTime=3, HueSpeed=0.01}
+local trailRunning = false; local trailConn = nil
+
+local function createTrailPart(startPos, endPos, color)
+    local dist = (startPos - endPos).Magnitude; if dist < 0.1 then return end
+    local part = Instance.new("Part"); part.Anchored=true; part.CanCollide=false
+    part.Material=Enum.Material.Neon; part.Color=color; part.Transparency=0
+    part.Size=Vector3.new(TrailConfig.Thickness,TrailConfig.Thickness,dist)
+    part.CFrame=CFrame.lookAt(startPos,endPos)*CFrame.new(0,0,-dist/2); part.Parent=workspace
+    TweenService:Create(part,TweenInfo.new(TrailConfig.FadeTime),{Transparency=1}):Play()
+    game.Debris:AddItem(part, TrailConfig.FadeTime+0.1)
+end
+
+-- ESP UI
+GBPlayerESP:AddToggle("espBox",      {Text="Box",         Default=true,  Callback=function(v) ESPConfig.Box.Enable=v end})
+GBPlayerESP:AddToggle("espName",     {Text="Name",        Default=true,  Callback=function(v) ESPConfig.Text.Name.Enable=v end})
+GBPlayerESP:AddToggle("espDist",     {Text="Distance",    Default=true,  Callback=function(v) ESPConfig.Text.Studs.Enable=v end})
+GBPlayerESP:AddToggle("espTool",     {Text="Tool",        Default=true,  Callback=function(v) ESPConfig.Text.Tool.Enable=v end})
+GBPlayerESP:AddToggle("espHealthTxt",{Text="Health Text", Default=true,  Callback=function(v) ESPConfig.Text.Health.Enable=v end})
+GBPlayerESP:AddToggle("espHealthBar",{Text="Health Bar",  Default=true,  Callback=function(v) ESPConfig.Bars.Health.Enable=v end})
+GBPlayerESP:AddToggle("espTeamChk",  {Text="Team Check",  Default=false, Callback=function(v) ESPConfig.Text.Name.Teamcheck=v end})
+GBPlayerESP:AddSlider("espBoxW",     {Text="Box Width",   Default=0.6, Min=0.3, Max=1.2, Rounding=2, Callback=function(v) ESPConfig.Box.WidthScale=v end})
+GBPlayerESP:AddSlider("espBoxH",     {Text="Box Height",  Default=1.0, Min=0.6, Max=1.5, Rounding=2, Callback=function(v) ESPConfig.Box.HeightScale=v end})
+GBPlayerESP:AddToggle("espChams",    {Text="Chams (Highlight)", Default=false, Callback=function(v) ChamsConfig.Enabled=v end})
+GBPlayerESP:AddSlider("espChamsFill",{Text="Chams Fill Transparency",    Default=0.5, Min=0, Max=1, Rounding=2, Callback=function(v) ChamsConfig.FillTransparency=v end})
+GBPlayerESP:AddSlider("espChamsOut", {Text="Chams Outline Transparency", Default=0,   Min=0, Max=1, Rounding=2, Callback=function(v) ChamsConfig.OutlineTransparency=v end})
+
+-- Color Correction UI
+GBColorCorr:AddToggle("ccEnabled",    {Text="Enabled",    Default=false, Callback=function(v) colorCorrection.Enabled=v end})
+GBColorCorr:AddSlider("ccSat",        {Text="Saturation", Default=0,  Min=-1, Max=1, Rounding=2, Callback=function(v) colorCorrection.Saturation=v end})
+GBColorCorr:AddSlider("ccContrast",   {Text="Contrast",   Default=1,  Min=0,  Max=2, Rounding=2, Callback=function(v) colorCorrection.Contrast=v end})
+GBColorCorr:AddSlider("ccBrightness", {Text="Brightness", Default=0,  Min=0,  Max=2, Rounding=2, Callback=function(v) colorCorrection.Brightness=v end})
+GBColorCorr:AddSlider("ccExposure",   {Text="Exposure",   Default=0,  Min=-5, Max=5, Rounding=2, Callback=function(v) colorCorrection.TintColor=Color3.new(v,v,v) end})
+
+-- Rainbow Trail UI
+GBTrail:AddToggle("trailEnabled", {Text="Enable Rainbow Trail", Default=false,
+    Callback=function(v)
+        TrailConfig.Enabled = v
+        if v and not trailRunning then
+            trailRunning = true
+            local root = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+            if not root then return end
+            local lastPos = root.Position; local hue = 0
+            trailConn = RunService.Heartbeat:Connect(function()
+                if not TrailConfig.Enabled or not trailRunning then return end
+                local char = LocalPlayer.Character
+                if not char or not char:FindFirstChild("HumanoidRootPart") then return end
+                local cur = char.HumanoidRootPart.Position
+                createTrailPart(lastPos, cur, Color3.fromHSV(hue,1,1))
+                lastPos = cur; hue = (hue + TrailConfig.HueSpeed) % 1
+            end)
+        elseif not v and trailConn then
+            trailConn:Disconnect(); trailConn=nil; trailRunning=false
+        end
+    end})
+GBTrail:AddSlider("trailThickness", {Text="Thickness",     Default=0.2,  Min=0.1,  Max=1,    Rounding=2, Callback=function(v) TrailConfig.Thickness=v end})
+GBTrail:AddSlider("trailFade",      {Text="Fade Time",     Default=3,    Min=0.5,  Max=10,   Rounding=1, Callback=function(v) TrailConfig.FadeTime=v end})
+GBTrail:AddSlider("trailSpeed",     {Text="Rainbow Speed", Default=0.01, Min=0.001,Max=0.05, Rounding=3, Callback=function(v) TrailConfig.HueSpeed=v end})
+
+-- ═════════════════════════════════════════
+--         MISC TAB
+-- ═════════════════════════════════════════
+local GBMisc = TabMisc:AddLeftGroupbox("Movement")
+
+getgenv().WalkSpeedValue = 587
+getgenv().JumpPowerValue = 50
+local wsEnabled = false
+local jpEnabled = false
+local miscHumanoid = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+local wsConn = nil; local jpConn = nil
+
+local function applyWalkSpeed()
+    if wsConn then wsConn:Disconnect() wsConn=nil end
+    if not miscHumanoid then return end
+    if wsEnabled then
+        miscHumanoid.WalkSpeed = getgenv().WalkSpeedValue
+        wsConn = miscHumanoid:GetPropertyChangedSignal("WalkSpeed"):Connect(function()
+            if wsEnabled then miscHumanoid.WalkSpeed = getgenv().WalkSpeedValue end
+        end)
+    else miscHumanoid.WalkSpeed = 16 end
+end
+
+local function applyJumpPower()
+    if jpConn then jpConn:Disconnect() jpConn=nil end
+    if not miscHumanoid then return end
+    if jpEnabled then
+        miscHumanoid.JumpPower = getgenv().JumpPowerValue
+        jpConn = miscHumanoid:GetPropertyChangedSignal("JumpPower"):Connect(function()
+            if jpEnabled then miscHumanoid.JumpPower = getgenv().JumpPowerValue end
+        end)
+    else miscHumanoid.JumpPower = 50 end
+end
+
+LocalPlayer.CharacterAdded:Connect(function(char)
+    char:WaitForChild("Humanoid")
+    miscHumanoid = char:FindFirstChildOfClass("Humanoid")
+    applyWalkSpeed(); applyJumpPower()
+end)
+
+GBMisc:AddToggle("wsEnabled", {Text="Enable WalkSpeed", Default=false, Callback=function(v) wsEnabled=v applyWalkSpeed() end})
+GBMisc:AddInput("wsValue",    {Text="WalkSpeed Value",  Default="587", Numeric=true, Placeholder="587", Callback=function(v) getgenv().WalkSpeedValue=tonumber(v) or 587 applyWalkSpeed() end})
+GBMisc:AddToggle("jpEnabled", {Text="Enable JumpPower", Default=false, Callback=function(v) jpEnabled=v applyJumpPower() end})
+GBMisc:AddInput("jpValue",    {Text="JumpPower Value",  Default="50",  Numeric=true, Placeholder="50",  Callback=function(v) getgenv().JumpPowerValue=tonumber(v) or 50 applyJumpPower() end})
+
+-- ═════════════════════════════════════════
+--         SAVEMANAGER / THEME
+-- ═════════════════════════════════════════
+ThemeMgr:SetLibrary(Lib)
+SaveMgr:SetLibrary(Lib)
+SaveMgr:IgnoreThemeSettings()
+SaveMgr:SetIgnoreIndexes({"MenuKeybind"})
+ThemeMgr:SetFolder("frux")
+SaveMgr:SetFolder("frux/configs")
+SaveMgr:BuildConfigSection(TabConfigs)
+ThemeMgr:ApplyToTab(TabConfigs)
+ThemeMgr:ApplyTheme("Dark Blue")
+SaveMgr:LoadAutoloadConfig()
+
+-- ═════════════════════════════════════════
+--         KEYBIND LISTENER
+-- ═════════════════════════════════════════
+UserInputService.InputBegan:Connect(function(input, gp)
+    if gp or input.UserInputType ~= Enum.UserInputType.Keyboard then return end
+    -- Add any keybinds here if needed
+end)
